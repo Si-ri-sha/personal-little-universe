@@ -1,17 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Little Universe 💗</title>
-</head>
-<body>
-
-    <h1>🌈 Welcome to Our Little Universe! 💗</h1>
-
-    <p>A magical birthday adventure awaits you...</p>
-
-    <button>Start Adventure 🎮</button>
-
-</body>
-</html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Made for Honey ♡</title><link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <canvas id="confetti" aria-hidden="true"></canvas>
+        <main id="app">
+            <section id="invite" class="scene active">
+                <div class="paper invite-paper">
+                    <div class="stamp">SPECIAL DELIVERY<br>♡ FOR HONEY ♡</div>
+                    <div class="envelope">💌</div>
+                    <p class="eyebrow">A little something, just for you</p>
+                    <h1>I built this for you, Honey.</h1>
+                    <p>Hope you love it. ♡</p>
+                    <div class="buttons">
+                        <button id="yes">YES, PLEASE ♡</button>
+                        <button disabled title="Not an option!">NO THANKS</button>
+                    </div>
+                    <small>Nice try. You only get one choice. 🐸</small>
+                </div>
+                </section>
+                <section id="curtain" class="scene">
+                    <div class="curtain-panel left"></div>
+                    <div class="curtain-panel right"></div>
+                    <div class="curtain-message">
+                        <p class="eyebrow">The curtains are opening...</p>
+                        <h1>Welcome to your very own little world ♡</h1>
+                        <p>Five tiny surprises. Two suspicious plushies. One birthday boy.</p>
+                        <button id="enter">LET'S GO ✨</button>
+                    </div>
+                </section>
+                <section id="journey" class="scene">
+                    <header class="top">
+                        <div><span class="eyebrow">THE LITTLE LOVE ARCADE</span>
+                            <h1 id="gameTitle">01 / Morning Message Machine</h1></div>
+                            <div class="progress">
+                                <span id="counter">0 / 5 stamps</span>
+                                <div id="stamps">♡ ♡ ♡ ♡ ♡</div>
+                            </div>
+                        </header>
+                        <div class="playground">
+                            <div class="doodles">✿ ✧ ♡ ✿ ✧</div>
+                            <div class="mascots">
+                                <span>🐼</span>
+                                <span>🐸</span>
+                            </div>
+                            <p id="instructions"></p>
+                            <div id="gameArea"></div>
+                            <p id="reaction" role="status"></p>
+                        </div>
+                        <div class="nav">
+                            <button id="next" hidden>Next little surprise →</button>
+                        </div>
+                    </section>
+                    <section id="finale" class="scene">
+                        <div class="paper finale-paper">
+                            <p class="eyebrow">YOU DID IT! THE FINAL ENVELOPE IS OPEN</p>
+                            <h1>HAPPY 29TH BIRTHDAY, HONEY!</h1>
+                            <div class="balloons">🎈 🎈 🎈 🎈 🎈</div>
+                            <div class="photo-row">
+                                <div class="photo">
+                                    <img src="assets/us.jpg" alt="Our photo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                                    <span hidden>📸 Your favourite photo goes here</span>
+                                </div>
+                                <div class="plush">🐼 💗 🐸</div>
+                            </div>
+                            <p>One final mission: slice your cake!</p>
+                            <div id="cake" class="cake" role="button" tabindex="0" aria-label="Slice birthday cake">
+                                <div class="candles">🕯️ 🕯️ 🕯️</div>
+                                <div class="icing">Happy Birthday Honey</div>
+                                <div class="cake-bottom"></div>
+                                <div class="slice">🍰</div>
+                            </div>
+                            <button id="cut">🔪 Slice the cake!</button>
+                            <div id="ending" hidden>
+                                <h2>I LOVE YOU FOREVER ♡</h2>
+                                <p>I could buy you the whole world as a gift, but you are the only gift I could ever ask for.</p>
+                                <p>Of all the people in this enormous world, I'm so glad I get to love you.</p>
+                                <strong>Yours, Lady Love ♡</strong>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+                <script src="script.js"></script>
+            </body>
+            </html>
