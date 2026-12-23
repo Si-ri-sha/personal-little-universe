@@ -28,9 +28,8 @@ const games = [
         'Hug-O-Meter',
          'Some hugs just feel like home... Honey, bring Beduk closer to Panda! 🐼🐸'
     ],
-    [
-         'Pieces of Us ♡',
-    'Someone scattered our favourite memory! Put the pieces back together, Honey. 💗'
+    ['The Lifetime Gift ♡',
+    'Congratulations, Honey! You have been selected to receive an exclusive, non-refundable lifetime gift! 🎁'
     ],
     [
         'The World’s Most Expensive Gift Shop',
@@ -564,164 +563,209 @@ function hug() {
 }
 
 // ==========================================
-// GAME 4: PIECES OF US
+// GAME 4: THE LIFETIME GIFT
 // ==========================================
 
 function puzzle() {
-    const area = document.getElementById("gameArea");
 
-    const photo = "assets/images/our-puzzle.jpg";
+    const gameArea = document.getElementById("gameArea");
 
-    let positions = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-
-    // Shuffle until the puzzle is not already solved
-    do {
-        positions.sort(() => Math.random() - 0.5);
-    } while (positions.every((value, index) => value === index));
-
-    let selected = null;
+    let currentLock = 0;
     let completed = false;
 
-    area.innerHTML = `
-        <div class="photo-puzzle">
+    const challenges = [
+        {
+            title: "🔐 Lock 1: The Promise",
+            question: "What lasts longer than forever?",
+            options: [
+                "A really long weekend",
+                "US ♡",
+                "Beduk's snack cravings"
+            ],
+            answer: 1
+        },
+        {
+            title: "🔐 Lock 2: The Fine Print",
+            question: "What's the return policy?",
+            options: [
+                "30-day returns",
+                "Store credit only",
+                "ABSOLUTELY NO REFUNDS"
+            ],
+            answer: 2
+        },
+        {
+            title: "🔐 Lock 3: The Final Agreement",
+            question: "Ready to accept your lifetime gift?",
+            options: [
+                "YES, FOREVER! ♡",
+                "NO THANKS"
+            ],
+            answer: 0
+        }
+    ];
 
-            <div class="puzzle-board" id="puzzleBoard"></div>
+    gameArea.innerHTML = `
+        <div class="lifetime-gift" id="lifetimeGift">
 
-            <p class="puzzle-hint">
-                Tap two pieces to swap them ♡
-            </p>
+            <div class="gift-box" id="giftBox">
+                🎁
+            </div>
+
+            <div class="gift-locks" id="giftLocks">
+                🔒 🔒 🔒
+            </div>
+
+            <h3 id="lockTitle"></h3>
+
+            <p id="lockQuestion"></p>
+
+            <div class="gift-options" id="giftOptions"></div>
+
+            <p class="gift-reaction" id="giftReaction"></p>
+
+            <div class="gift-reveal" id="giftReveal" hidden>
+
+                <img
+                    src="assets/images/our-puzzle.jpg"
+                    alt="Our favourite memory"
+                >
+
+                <h2>IT'S MEEEE, HONEYYYY! 💗😂</h2>
+
+                <p>
+                    Your lifetime gift has officially arrived!
+                </p>
+
+                <p>
+                    Non-refundable. Non-exchangeable.
+                    Comes with unlimited hugs,
+                    dramatic affection,
+                    and occasional nonsense.
+                </p>
+
+            </div>
 
         </div>
     `;
 
-    const board = document.getElementById("puzzleBoard");
+    const giftBox = document.getElementById("giftBox");
+    const giftLocks = document.getElementById("giftLocks");
+    const lockTitle = document.getElementById("lockTitle");
+    const lockQuestion = document.getElementById("lockQuestion");
+    const giftOptions = document.getElementById("giftOptions");
+    const reaction = document.getElementById("giftReaction");
+    const reveal = document.getElementById("giftReveal");
 
-    function drawPuzzle() {
-        board.innerHTML = "";
+    function showChallenge() {
 
-        positions.forEach((pieceIndex, position) => {
-            const piece = document.createElement("button");
+        const challenge = challenges[currentLock];
 
-            piece.className = "photo-piece";
-            piece.type = "button";
+        lockTitle.textContent = challenge.title;
+        lockQuestion.textContent = challenge.question;
 
-            const row = Math.floor(pieceIndex / 3);
-            const col = pieceIndex % 3;
+        giftOptions.innerHTML = "";
+        reaction.textContent = "";
 
-            piece.style.backgroundImage = `url("${photo}")`;
-            piece.style.backgroundPosition =
-                `${col * 50}% ${row * 50}%`;
+        challenge.options.forEach((option, index) => {
 
-            if (pieceIndex === position) {
-                piece.classList.add("correct");
+            const button = document.createElement("button");
+
+            button.textContent = option;
+
+            if (
+                currentLock === 2 &&
+                index === 1
+            ) {
+                button.disabled = true;
             }
 
-            if (selected === position) {
-                piece.classList.add("selected");
-            }
+            button.addEventListener("click", function() {
 
-            piece.addEventListener("click", () => {
-                if (completed) return;
+                if (index === challenge.answer) {
 
-                if (selected === null) {
-                    selected = position;
-                    drawPuzzle();
-                    return;
+                    currentLock++;
+
+                    giftLocks.textContent =
+                        "🔓 ".repeat(currentLock) +
+                        "🔒 ".repeat(3 - currentLock);
+
+                    reaction.textContent =
+                        "🐼 Panda: Access granted! 💗";
+
+                    if (currentLock < 3) {
+
+                        setTimeout(showChallenge, 800);
+
+                    } else {
+
+                        openGift();
+
+                    }
+
+                } else {
+
+                    reaction.textContent =
+                        "🐸 Beduk: WRONGGG! Read the fine print, Honey! 😂";
+
                 }
 
-                [positions[selected], positions[position]] =
-                    [positions[position], positions[selected]];
-
-                selected = null;
-                drawPuzzle();
-                checkPuzzle();
             });
 
-            board.appendChild(piece);
+            giftOptions.appendChild(button);
+
         });
+
     }
 
-    function checkPuzzle() {
-        const solved = positions.every(
-            (value, index) => value === index
-        );
+    function openGift() {
 
-        if (!solved || completed) return;
+        if (completed) return;
 
         completed = true;
 
-        board.classList.add("puzzle-solved");
+        lockTitle.hidden = true;
+        lockQuestion.hidden = true;
+        giftOptions.hidden = true;
+
+        giftBox.classList.add("gift-opening");
+
+        reaction.textContent =
+            "🐸 Beduk: Honey, you're officially stuck with her! 😂";
 
         setTimeout(() => {
-            board.innerHTML = `
-                <img
-                    src="${photo}"
-                    class="completed-photo"
-                    alt="Our beautiful memory"
-                >
-            `;
+
+            giftBox.hidden = true;
+            giftLocks.hidden = true;
+
+            reveal.hidden = false;
+
+            burst(180);
+
+        }, 1200);
+
+        setTimeout(() => {
 
             win(
-                "Out of all the pieces life could have given me, " +
-                "I'm so glad mine fit with yours. ♡"
+                "Jokes aside, Honey... loving you is " +
+                "the greatest gift life has ever given me. ♡"
             );
 
-        }, 600);
+        }, 3000);
 
         setTimeout(() => {
+
             if (level === 3) {
                 level = 4;
                 render();
             }
-        }, 4500);
+
+        }, 5500);
+
     }
 
-    drawPuzzle();
+    showChallenge();
 }
-
-// ==========================================
-// BIRTHDAY CAKE INTERACTION
-// ==========================================
-
-function slice() {
-    if (cakeCut) return;
-
-    cakeCut = true;
-
-    $('cake').classList.add('cut');
-
-    $('cut').textContent = 'Cake sliced! ♡';
-
-    setTimeout(() => {
-        $('ending').hidden = false;
-    }, 800);
-
-    burst(320);
-}
-
-
-// Cake cutting button
-
-$('cut').onclick = slice;
-
-
-// Clicking the cake
-
-$('cake').onclick = slice;
-
-
-// Keyboard accessibility
-
-$('cake').onkeydown = e => {
-
-    if (
-        e.key === 'Enter' ||
-        e.key === ' '
-    ) {
-        e.preventDefault();
-        slice();
-    }
-};
 
 
 // ==========================================
