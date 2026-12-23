@@ -29,8 +29,8 @@ const games = [
          'Some hugs just feel like home... Honey, bring Beduk closer to Panda! 🐼🐸'
     ],
     [
-        'The Impossible Puzzle',
-        'Find the matching pairs to put a heart back together.'
+         'Pieces of Us ♡',
+    'Someone scattered our favourite memory! Put the pieces back together, Honey. 💗'
     ],
     [
         'The World’s Most Expensive Gift Shop',
@@ -434,8 +434,6 @@ function calm() {
 // ==========================================
 
 function hug() {
-
-function hug() {
     const gameArea = document.getElementById("gameArea");
 
     gameArea.innerHTML = `
@@ -565,6 +563,120 @@ function hug() {
     });
 }
 
+// ==========================================
+// GAME 4: PIECES OF US
+// ==========================================
+
+function puzzle() {
+    const area = document.getElementById("gameArea");
+
+    const photo = "assets/images/our-puzzle.jpg";
+
+    let positions = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+    // Shuffle until the puzzle is not already solved
+    do {
+        positions.sort(() => Math.random() - 0.5);
+    } while (positions.every((value, index) => value === index));
+
+    let selected = null;
+    let completed = false;
+
+    area.innerHTML = `
+        <div class="photo-puzzle">
+
+            <div class="puzzle-board" id="puzzleBoard"></div>
+
+            <p class="puzzle-hint">
+                Tap two pieces to swap them ♡
+            </p>
+
+        </div>
+    `;
+
+    const board = document.getElementById("puzzleBoard");
+
+    function drawPuzzle() {
+        board.innerHTML = "";
+
+        positions.forEach((pieceIndex, position) => {
+            const piece = document.createElement("button");
+
+            piece.className = "photo-piece";
+            piece.type = "button";
+
+            const row = Math.floor(pieceIndex / 3);
+            const col = pieceIndex % 3;
+
+            piece.style.backgroundImage = `url("${photo}")`;
+            piece.style.backgroundPosition =
+                `${col * 50}% ${row * 50}%`;
+
+            if (pieceIndex === position) {
+                piece.classList.add("correct");
+            }
+
+            if (selected === position) {
+                piece.classList.add("selected");
+            }
+
+            piece.addEventListener("click", () => {
+                if (completed) return;
+
+                if (selected === null) {
+                    selected = position;
+                    drawPuzzle();
+                    return;
+                }
+
+                [positions[selected], positions[position]] =
+                    [positions[position], positions[selected]];
+
+                selected = null;
+                drawPuzzle();
+                checkPuzzle();
+            });
+
+            board.appendChild(piece);
+        });
+    }
+
+    function checkPuzzle() {
+        const solved = positions.every(
+            (value, index) => value === index
+        );
+
+        if (!solved || completed) return;
+
+        completed = true;
+
+        board.classList.add("puzzle-solved");
+
+        setTimeout(() => {
+            board.innerHTML = `
+                <img
+                    src="${photo}"
+                    class="completed-photo"
+                    alt="Our beautiful memory"
+                >
+            `;
+
+            win(
+                "Out of all the pieces life could have given me, " +
+                "I'm so glad mine fit with yours. ♡"
+            );
+
+        }, 600);
+
+        setTimeout(() => {
+            if (level === 3) {
+                level = 4;
+                render();
+            }
+        }, 4500);
+    }
+
+    drawPuzzle();
 }
 
 // ==========================================
