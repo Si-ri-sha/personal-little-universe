@@ -17,16 +17,16 @@ let cakeCut = false;
 
 const games = [
     [
-        'Morning Message Machine',
-        'Tap the three little nicknames he calls you. Make the machine print a morning surprise!'
+       'Shower of Love ♡',
+    'Before we begin, Honey... you have spent over a thousand days showering me with the cutest names. Now it is my turn! 💗'
     ],
     [
         'Calmness Collector',
-        'Catch five musical notes to chase away the storm clouds.'
+        'Even on my loudest days, your gentle voice makes everything feel peaceful.'
     ],
     [
         'Hug-O-Meter',
-        'Panda and Beduk need five hugs. Tap the cuddle button and watch the meter melt!'
+         'Some hugs just feel like home... Honey, bring Beduk closer to Panda! 🐼🐸'
     ],
     [
         'The Impossible Puzzle',
@@ -162,281 +162,410 @@ function render() {
 // ==========================================
 
 function morning() {
-    let words = [
-        '🐔 Marinated chicken',
-        '🍎 Apple of my eye',
-        '🐱 Baby kitten',
-        '🧦 Dusty sock',
-        '🦖 Angry dinosaur'
+
+    const nicknames = [
+        "Love",
+        "Cute Sunshine",
+        "Cute Fresh Air",
+        "Calm Green Tree",
+        "Cute Poha",
+        "Fireball Lily",
+        "Cute Eagle",
+        "Cute Monkey",
+        "Sweet Potato",
+        "Cute Chatpate Songs",
+        "Cute Protein Museli",
+        "Cute Water Bottle",
+        "Cute Commute Process",
+        "Cute Cherry Blossom",
+        "Nile Tulip Flower",
+        "Peacock Flower",
+        "Paper Flower",
+        "Heliconia Flower",
+        "Torch Ginger",
+        "Cute Flowers",
+        "Gulmohar Flower",
+        "Frangipani Flower",
+        "Hibiscus Flower",
+        "Crown Flower",
+        "Oleander Flower",
+        "Jatropha Flower",
+        "Cute Pink Flower",
+        "Cherry Flower",
+        "Temple Flowers",
+        "Krishnachura Flower",
+        "Sadabahar Flower",
+        "Daisy Flower",
+        "Kaner Flower",
+        "Champa Flower",
+        "Ixora Flower",
+        "Cute Siri",
+        "Apple of My Eye",
+        "Baby Kitten",
+        "Cute Workspace",
+        "Monkey",
+        "Princess",
+        "Cozy Jacket",
+        "Cute Wallet",
+        "Cute Rose",
+        "My Cute Me",
+        "Goat Kid",
+        "Cute Lady",
+        "My Cute Robin",
+        "Cute Lotus",
+        "Cute Potato"
     ];
 
-    let chosen = new Set();
+    const gameArea = document.getElementById("gameArea");
 
-    words.forEach((w, i) => {
-        make(w, () => {
+    gameArea.innerHTML = `
+        <div class="love-shower" id="loveShower">
 
-            if (i > 2) {
-                say('🐸 Beduk: Who invited THAT nickname? 😂');
-                return;
-            }
+            <div class="honey-photo">
+                <img src="assets/images/honey.jpg" alt="Honey">
+                <p>My favourite human ♡</p>
+            </div>
 
-            chosen.add(i);
+            <button id="startShower">
+                💗 Shower Me With Love!
+            </button>
 
-            say([
-                '🐼 Panda: That one is ridiculously cute!',
-                '🐸 Beduk: He really says these things?',
-                '💗 Morning message machine: PRINTING LOVE...'
-            ][chosen.size - 1]);
+        </div>
+    `;
 
-            if (chosen.size === 3) {
-                win(
-                    '💌 Your cute messages make every morning brighter. ♡'
-                );
-            }
-        });
+    const shower = document.getElementById("loveShower");
+    const startButton = document.getElementById("startShower");
+
+    startButton.addEventListener("click", function() {
+
+    startButton.hidden = true;
+
+    // Fast nickname shower
+    nicknames.forEach((name, index) => {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "nickname-heart";
+            heart.textContent = "💗 " + name;
+
+            heart.style.left = Math.random() * 75 + "%";
+
+            heart.style.animationDuration =
+                (0.7 + Math.random() * 0.5) + "s";
+
+            shower.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 3000);
+
+        }, index * 35);
+
     });
+
+    // Extra hearts and sparkles
+    for (let i = 0; i < 100; i++) {
+
+        setTimeout(() => {
+
+            const sparkle = document.createElement("span");
+
+            sparkle.className = "shower-sparkle";
+
+            sparkle.textContent =
+                ["💗", "💕", "💖", "✨", "🌸", "💛"][i % 6];
+
+            sparkle.style.left = Math.random() * 95 + "%";
+
+            sparkle.style.animationDuration =
+                (0.6 + Math.random() * 0.6) + "s";
+
+            shower.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 2500);
+
+        }, i * 20);
+    }
+
+    // Finish quickly and unlock the next level
+    setTimeout(() => {
+
+        win(
+            "A thousand days, countless little names... " +
+            "and somehow, you still find new ways to make me smile. ♡"
+        );
+
+        // Automatically move to the next game
+        setTimeout(() => {
+            level++;
+            render();
+        }, 1500);
+
+    }, 3000);
+
+});
 }
 
-
 // ==========================================
-// GAME 2: CALMNESS COLLECTOR
+// GAME 2: THE CALM IN MY CHAOS
 // ==========================================
 
 function calm() {
-    let caught = 0;
+    const gameArea = document.getElementById("gameArea");
 
-    let storm = document.createElement('div');
+    gameArea.innerHTML = `
+        <div class="storm-world" id="stormWorld">
+            <div class="storm-sky"></div>
+            <div class="storm-flash"></div>
 
-    storm.className = 'big';
-    storm.textContent = '☁️ 🌧️ 💗 🌧️ ☁️';
+            <div class="storm-vortex">
+                <i></i><i></i><i></i><i></i><i></i>
+            </div>
 
-    $('gameArea').appendChild(storm);
+            <div class="storm-rain" id="stormRain"></div>
+            <div class="storm-hills"></div>
+            <div class="storm-sun"></div>
 
-    let notes = document.createElement('div');
+            <div class="storm-heart">💗</div>
 
-    notes.style.width = '100%';
+            <div class="storm-flowers">
+                🌷 🌼 🌸 🌻 🌷 🌺
+            </div>
 
-    $('gameArea').appendChild(notes);
+            <div class="storm-butterflies">
+                🦋 ✨ 🦋
+            </div>
 
-    function spawn() {
-        notes.replaceChildren();
+            <p class="storm-caption" id="stormCaption">
+                Sometimes the world gets a little too loud...
+            </p>
 
-        for (let i = 0; i < 4; i++) {
-            let b = document.createElement('button');
+            <button class="storm-trigger" id="playMagic">
+                ▶ PLAY YOUR MAGIC ♡
+            </button>
+        </div>
+    `;
 
-            b.textContent = [
-                '🎵',
-                '🎶',
-                '🎼'
-            ][i % 3];
+    const scene = document.getElementById("stormWorld");
+    const rain = document.getElementById("stormRain");
+    const button = document.getElementById("playMagic");
+    const caption = document.getElementById("stormCaption");
 
-            b.onclick = () => {
-                caught++;
+    // Create 85 animated raindrops
+    for (let i = 0; i < 85; i++) {
+        const drop = document.createElement("span");
 
-                b.remove();
+        drop.style.left = Math.random() * 100 + "%";
+        drop.style.animationDelay = -Math.random() * 1.3 + "s";
+        drop.style.animationDuration =
+            (0.4 + Math.random() * 0.45) + "s";
 
-                storm.textContent =
-                    caught >= 5
-                        ? '☀️ 💗 ✨'
-                        : '☁️ 💗 ☁️';
-
-                say(`🎶 ${caught}/5 gentle notes collected`);
-
-                if (caught >= 5) {
-                    win(
-                        'Your calmest voice makes everything feel okay. ♡'
-                    );
-                } else if (!notes.children.length) {
-                    spawn();
-                }
-            };
-
-            notes.appendChild(b);
-        }
+        rain.appendChild(drop);
     }
 
-    spawn();
+    let started = false;
+
+    button.addEventListener("click", function () {
+        if (started) return;
+
+        started = true;
+        button.hidden = true;
+
+        scene.classList.add("healing");
+        caption.textContent = "And then your voice finds me...";
+
+        // Temporary gentle chime
+        try {
+            const audio = new (
+                window.AudioContext || window.webkitAudioContext
+            )();
+
+            [523, 659, 784].forEach((frequency, index) => {
+                const oscillator = audio.createOscillator();
+                const volume = audio.createGain();
+
+                const start = audio.currentTime + index * 0.22;
+
+                oscillator.type = "sine";
+                oscillator.frequency.value = frequency;
+
+                volume.gain.setValueAtTime(0.001, start);
+                volume.gain.linearRampToValueAtTime(0.07, start + 0.04);
+                volume.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    start + 0.6
+                );
+
+                oscillator.connect(volume);
+                volume.connect(audio.destination);
+
+                oscillator.start(start);
+                oscillator.stop(start + 0.62);
+            });
+        } catch (error) {
+            console.log("Audio unavailable:", error);
+        }
+
+        // Sunshine and flowers arrive
+        setTimeout(() => {
+            scene.classList.add("blooming");
+
+            caption.textContent =
+                "Your voice makes even my loudest days feel peaceful. ♡";
+        }, 1800);
+
+        // Award the second stamp
+        setTimeout(() => {
+            win("Your voice makes everything bloom. ♡");
+        }, 3500);
+
+        // Automatically continue
+        setTimeout(() => {
+            if (level === 1) {
+                level = 2;
+                render();
+            }
+        }, 5300);
+    });
 }
 
-
 // ==========================================
-// GAME 3: HUG-O-METER
+// GAME 3: THE HUG THAT MELTS MY WORLD
 // ==========================================
 
 function hug() {
-    let n = 0;
 
-    const faces = document.createElement('div');
+function hug() {
+    const gameArea = document.getElementById("gameArea");
 
-    faces.className = 'big';
-    faces.textContent = '🐼 🐸';
+    gameArea.innerHTML = `
+        <div class="hug-room" id="hugRoom">
 
-    $('gameArea').appendChild(faces);
+            <div class="hug-wall-art">♡ HOME ♡</div>
+            <div class="hug-lamp">💡</div>
 
-    const meter = document.createElement('div');
+            <div class="hug-sofa"></div>
 
-    meter.className = 'meter';
+            <div class="hug-character panda-character" id="hugPanda">
+                🐼
+                <span>Panda ♡</span>
+            </div>
 
-    meter.innerHTML = '<div class="fill"></div>';
+            <div class="hug-character beduk-character" id="hugBeduk">
+                🐸
+                <span>Beduk ♡</span>
+            </div>
 
-    $('gameArea').appendChild(meter);
+            <div class="hug-hearts" id="hugHearts"></div>
 
-    make('GIVE A HUG ♡', () => {
+            <div class="hug-message" id="hugMessage">
+                🐼 Panda: Honeyyyy, I need a hug!
+            </div>
 
-        n = Math.min(5, n + 1);
+            <p class="hug-instruction">
+                Drag Beduk towards Panda ♡
+            </p>
 
-        meter.firstElementChild.style.width =
-            (n * 20) + '%';
+        </div>
+    `;
 
-        faces.textContent =
-            n >= 5
-                ? '🐼💗🐸'
-                : '🐼 🫶 🐸';
+    const room = document.getElementById("hugRoom");
+    const beduk = document.getElementById("hugBeduk");
+    const panda = document.getElementById("hugPanda");
+    const hearts = document.getElementById("hugHearts");
+    const message = document.getElementById("hugMessage");
 
-        say(`Hug level: ${n}/5`);
+    let dragging = false;
+    let completed = false;
 
-        if (n === 5) {
+    function finishHug() {
+        if (completed) return;
+
+        completed = true;
+        dragging = false;
+
+        room.classList.add("hug-complete");
+
+        message.textContent =
+            "🐼 Panda: I'm meltinggggg! 🫠";
+
+        for (let i = 0; i < 35; i++) {
+            const heart = document.createElement("span");
+
+            heart.textContent =
+                ["💗", "💕", "💖", "✨"][i % 4];
+
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.animationDelay =
+                Math.random() * 0.8 + "s";
+
+            hearts.appendChild(heart);
+        }
+
+        setTimeout(() => {
+            message.textContent =
+                "🐸 Beduk: Again?! I literally just hugged you! 😂";
+        }, 1300);
+
+        setTimeout(() => {
             win(
-                'Warning: your hugs make Lady Love completely melt. ♡'
+                "Every time you hold me, Honey, I melt a little more. " +
+                "And honestly, I never want you to let go. ♡"
             );
+        }, 3000);
+
+        setTimeout(() => {
+            if (level === 2) {
+                level = 3;
+                render();
+            }
+        }, 5000);
+    }
+
+    beduk.addEventListener("pointerdown", function(event) {
+        if (completed) return;
+
+        dragging = true;
+        beduk.setPointerCapture(event.pointerId);
+    });
+
+    beduk.addEventListener("pointermove", function(event) {
+        if (!dragging || completed) return;
+
+        const roomRect = room.getBoundingClientRect();
+
+        const x = event.clientX - roomRect.left;
+
+        const percentage = Math.max(
+            10,
+            Math.min(90, (x / roomRect.width) * 100)
+        );
+
+        beduk.style.left = percentage + "%";
+
+        const pandaRect = panda.getBoundingClientRect();
+        const bedukRect = beduk.getBoundingClientRect();
+
+        const distance = Math.abs(
+            (pandaRect.left + pandaRect.width / 2) -
+            (bedukRect.left + bedukRect.width / 2)
+        );
+
+        if (distance < 85) {
+            finishHug();
         }
     });
-}
 
+    beduk.addEventListener("pointerup", function() {
+        dragging = false;
+    });
 
-// ==========================================
-// GAME 4: THE IMPOSSIBLE PUZZLE
-// ==========================================
-
-function puzzle() {
-    let icons = [
-        '💗',
-        '🏡',
-        '✨'
-    ];
-
-    let deck = [
-        ...icons,
-        ...icons
-    ].sort(() => Math.random() - .5);
-
-    let open = [];
-    let matches = 0;
-    let busy = false;
-
-    deck.forEach(icon => {
-
-        const b = make('♡', () => {
-
-            if (
-                busy ||
-                b.dataset.done ||
-                open.includes(b)
-            ) {
-                return;
-            }
-
-            b.textContent = icon;
-
-            open.push(b);
-
-            if (open.length === 2) {
-
-                if (
-                    open[0].textContent ===
-                    open[1].textContent
-                ) {
-
-                    open.forEach(x => {
-                        x.dataset.done = 'yes';
-                        x.classList.add('selected');
-                    });
-
-                    open = [];
-
-                    matches++;
-
-                    if (matches === 3) {
-                        win(
-                            'I never imagined I could love and be loved this much. ♡'
-                        );
-                    }
-
-                } else {
-
-                    busy = true;
-
-                    setTimeout(() => {
-
-                        open.forEach(x => {
-                            x.textContent = '♡';
-                        });
-
-                        open = [];
-
-                        busy = false;
-
-                    }, 650);
-                }
-            }
-
-        }, 'piece');
+    beduk.addEventListener("pointercancel", function() {
+        dragging = false;
     });
 }
 
-
-// ==========================================
-// GAME 5: THE WORLD'S MOST EXPENSIVE GIFT SHOP
-// ==========================================
-
-function shop() {
-    let items = [
-        '🌙 Moon',
-        '⭐ Stars',
-        '🌊 Oceans',
-        '🏔️ Mountains'
-    ];
-
-    let basket = new Set();
-
-    const msg = document.createElement('div');
-
-    msg.className = 'bubble';
-
-    msg.textContent = 'Your imaginary budget: ∞';
-
-    $('gameArea').appendChild(msg);
-
-    items.forEach((it, i) => {
-
-        make(it, () => {
-
-            basket.add(i);
-
-            say(`${basket.size}/4 wonders purchased!`);
-
-            if (basket.size === 4) {
-
-                msg.textContent =
-                    'Receipt: The whole world purchased. But one gift is still missing...';
-
-                const b = make(
-                    '🎁 THE FINAL GIFT',
-                    () => {
-
-                        b.textContent = 'YOU ♡';
-
-                        win(
-                            'I could give you the whole world, Honey. But you are the only gift I could ever ask for.'
-                        );
-                    }
-                );
-            }
-
-        }, 'gift');
-    });
 }
-
 
 // ==========================================
 // BIRTHDAY CAKE INTERACTION
