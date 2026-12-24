@@ -1480,3 +1480,201 @@ button:hover:not(:disabled)
         width: 100%;
     }
 }
+
+/* =====================================
+   LEVEL 5: THE LOVE-O-MATIC 3000
+   ===================================== */
+
+.love-machine {
+    width: 100%;
+    max-width: 520px;
+    padding: 25px;
+    margin: auto;
+
+    background: linear-gradient(
+        145deg,
+        #ffb6c9,
+        #f9d5e5,
+        #ffe7b3
+    );
+
+    border: 8px solid #e77b9f;
+    border-radius: 35px;
+
+    box-shadow:
+        inset 0 0 25px #ffffffaa,
+        0 15px 0 #b85a7c;
+
+    text-align: center;
+}
+
+.machine-title {
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 900;
+    color: #a33565;
+    margin-bottom: 20px;
+}
+
+.machine-screen {
+    padding: 20px;
+    background: #fff8e8;
+
+    border: 6px solid #d88fa7;
+    border-radius: 25px;
+
+    box-shadow: inset 0 5px 15px #b96a8055;
+}
+
+.machine-heart {
+    font-size: 65px;
+    animation: machineHeartbeat 1s infinite;
+}
+
+.love-percentage {
+    font-size: 48px;
+    font-weight: 900;
+    color: #c42f63;
+    margin: 10px 0;
+}
+
+.machine-status {
+    font-size: 14px;
+    font-weight: bold;
+    color: #8b4566;
+    min-height: 40px;
+}
+
+.love-meter {
+    width: 100%;
+    height: 22px;
+
+    background: #ffe1e8;
+    border: 3px solid #d88fa7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.love-meter-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #ff6b9d,
+        #ffcc33,
+        #ff4081
+    );
+
+    transition: width 0.2s;
+}
+
+.machine-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.machine-controls button {
+    font-size: 14px;
+    padding: 12px 15px;
+}
+
+.machine-receipt {
+    margin-top: 25px;
+    padding: 20px;
+
+    background: #fffdf5;
+    border: 2px dashed #b85a7c;
+    border-radius: 10px;
+
+    font-family: monospace;
+    color: #71354d;
+
+    animation: receiptPrint 1s ease-out;
+}
+
+.machine-receipt[hidden] {
+    display: none;
+}
+
+.machine-receipt h3 {
+    color: #c42f63;
+}
+
+.machine-overload {
+    animation: machineShake 0.15s infinite;
+}
+
+.machine-exploding {
+    animation: machineExplosion 1.2s ease-out;
+}
+
+/* Animations */
+
+@keyframes machineHeartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes machineShake {
+    0%, 100% {
+        transform: translateX(-4px);
+    }
+
+    50% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes machineExplosion {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes receiptPrint {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+        max-height: 0;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 500px;
+    }
+}
+
+@media (max-width: 600px) {
+    .love-machine {
+        padding: 15px;
+        border-width: 5px;
+    }
+
+    .machine-heart {
+        font-size: 50px;
+    }
+
+    .love-percentage {
+        font-size: 35px;
+    }
+
+    .machine-controls {
+        flex-direction: column;
+    }
+
+    .machine-controls button {
+        width: 100%;
+    }
+}

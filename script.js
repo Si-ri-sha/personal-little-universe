@@ -32,8 +32,8 @@ const games = [
     'Congratulations, Honey! You have been selected to receive an exclusive, non-refundable lifetime gift! 🎁'
     ],
     [
-        'The World’s Most Expensive Gift Shop',
-        'Buy the entire universe. Then discover the one gift that matters most.'
+       'The Love-O-Matic 3000 ♡',
+    'Panda and Beduk have invented a machine to measure how much Lady Love loves you. This should be interesting... 😂'
     ]
 ];
 
@@ -767,6 +767,204 @@ function puzzle() {
     showChallenge();
 }
 
+// ==========================================
+// GAME 5: THE LOVE-O-MATIC 3000
+// ==========================================
+
+function shop() {
+
+    const gameArea = document.getElementById("gameArea");
+
+    let loveLevel = 0;
+    let emergencyClicks = 0;
+    let completed = false;
+
+    gameArea.innerHTML = `
+        <div class="love-machine" id="loveMachine">
+
+            <div class="machine-title">
+                💗 LOVE-O-MATIC 3000 💗
+            </div>
+
+            <div class="machine-screen" id="machineScreen">
+
+                <div class="machine-heart">💖</div>
+
+                <div class="love-percentage" id="lovePercentage">
+                    0%
+                </div>
+
+                <div class="machine-status" id="machineStatus">
+                    READY TO SCAN
+                </div>
+
+                <div class="love-meter">
+                    <div class="love-meter-fill" id="loveMeterFill"></div>
+                </div>
+
+            </div>
+
+            <div class="machine-controls" id="machineControls">
+
+                <button id="startLoveScan">
+                    💗 START LOVE SCAN
+                </button>
+
+            </div>
+
+            <div class="machine-receipt" id="machineReceipt" hidden>
+
+                <h3>♡ LOVE-O-MATIC 3000 ♡</h3>
+
+                <p>SUBJECT: HONEY</p>
+                <p>SCAN RESULT: ∞</p>
+                <p>LOVE LEVEL: UNMEASURABLE</p>
+                <p>STATUS: PERMANENTLY LOVED</p>
+                <p>REFUNDS: NOT APPLICABLE</p>
+
+                <strong>♡ END OF REPORT ♡</strong>
+
+            </div>
+
+        </div>
+    `;
+
+    const machine = document.getElementById("loveMachine");
+    const percentage = document.getElementById("lovePercentage");
+    const status = document.getElementById("machineStatus");
+    const meter = document.getElementById("loveMeterFill");
+    const controls = document.getElementById("machineControls");
+    const receipt = document.getElementById("machineReceipt");
+
+    function updateMeter(value) {
+        loveLevel = value;
+        percentage.textContent = value + "%";
+        meter.style.width = Math.min(value, 100) + "%";
+    }
+
+    document.getElementById("startLoveScan")
+        .addEventListener("click", function() {
+
+            controls.innerHTML = "";
+
+            status.textContent = "SCANNING HONEY...";
+
+            let progress = 0;
+
+            const scanner = setInterval(() => {
+
+                progress += 25;
+                updateMeter(progress);
+
+                if (progress >= 1000) {
+
+                    clearInterval(scanner);
+
+                    machine.classList.add("machine-overload");
+
+                    status.textContent =
+                        "⚠️ ERROR: LOVE EXCEEDS MAXIMUM CAPACITY!";
+
+                    showEmergencyButtons();
+                }
+
+            }, 100);
+
+        });
+
+    function showEmergencyButtons() {
+
+        controls.innerHTML = "";
+
+        const buttons = [
+            "💗 REDUCE LOVE",
+            "🧊 COOL DOWN",
+            "🛑 EMERGENCY STOP"
+        ];
+
+        buttons.forEach(label => {
+
+            const button = document.createElement("button");
+
+            button.textContent = label;
+
+            button.addEventListener("click", function() {
+
+                emergencyClicks++;
+
+                updateMeter(loveLevel + 1000);
+
+                status.textContent =
+                    "🚨 CRITICAL LOVE OVERLOAD!";
+
+                if (emergencyClicks === 1) {
+                    say("🐸 Beduk: WHY IS IT GOING HIGHER?! 😂");
+                }
+
+                if (emergencyClicks === 2) {
+                    say("🐼 Panda: I THINK WE BROKE IT!");
+                }
+
+                if (emergencyClicks >= 3) {
+                    explodeMachine();
+                }
+
+            });
+
+            controls.appendChild(button);
+
+        });
+
+    }
+
+    function explodeMachine() {
+
+        if (completed) return;
+        completed = true;
+
+        controls.innerHTML = "";
+
+        machine.classList.add("machine-exploding");
+
+        status.textContent = "💥 LOVE SYSTEM EXPLODED!";
+
+        burst(250);
+
+        setTimeout(() => {
+
+            receipt.hidden = false;
+
+            status.textContent =
+                "♡ INFINITE LOVE DETECTED ♡";
+
+            percentage.textContent = "∞";
+
+            say("🐸 Beduk: We need a bigger machine. 😂");
+
+        }, 1200);
+
+        setTimeout(() => {
+
+            win(
+                "The machine couldn't measure my love for you, Honey. " +
+                "Apparently, infinity isn't enough. ♡"
+            );
+
+        }, 2800);
+
+        setTimeout(() => {
+
+            if (level === 4) {
+                level = 5;
+                show("finale");
+                burst(180);
+            }
+
+        }, 5500);
+
+    }
+}
+
 
 // ==========================================
 // CONFETTI ANIMATION
@@ -868,3 +1066,4 @@ function frame() {
         animating = false;
     }
 }
+
