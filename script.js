@@ -965,6 +965,65 @@ function shop() {
     }
 }
 
+// ==========================================
+// GRAND BIRTHDAY CAKE FINALE
+// ==========================================
+
+let wishMade = false;
+let cakeSliced = false;
+
+const birthdayCake = document.getElementById("birthdayCake");
+const makeWishButton = document.getElementById("makeWish");
+const cutCakeButton = document.getElementById("cut");
+const cakeInstruction = document.getElementById("cakeInstruction");
+
+makeWishButton.addEventListener("click", function() {
+
+    if (wishMade) return;
+
+    wishMade = true;
+
+    birthdayCake.classList.add("wish-made");
+
+    cakeInstruction.textContent =
+        "🐸 Beduk: Wish granted! Now where's my cake?! 😂";
+
+    makeWishButton.hidden = true;
+
+    setTimeout(() => {
+        cutCakeButton.hidden = false;
+
+        cakeInstruction.textContent =
+            "💗 One last thing, Honey... cut your birthday cake!";
+    }, 1800);
+
+});
+
+cutCakeButton.addEventListener("click", function() {
+
+    if (cakeSliced) return;
+
+    cakeSliced = true;
+
+    birthdayCake.classList.add("cut");
+
+    cutCakeButton.hidden = true;
+
+    cakeInstruction.textContent =
+        "🐼 Panda: HAPPY BIRTHDAY, HONEYYYY! 🎂";
+
+    // Full-screen confetti
+    burst(350);
+
+    setTimeout(() => {
+
+        document.getElementById("ending").hidden = false;
+
+        burst(250);
+
+    }, 1500);
+
+});
 
 // ==========================================
 // CONFETTI ANIMATION

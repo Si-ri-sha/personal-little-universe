@@ -68,13 +68,41 @@
                                 <div class="plush">🐼 💗 🐸</div>
                             </div>
                             <p>One final mission: slice your cake!</p>
-                            <div id="cake" class="cake" role="button" tabindex="0" aria-label="Slice birthday cake">
-                                <div class="candles">🕯️ 🕯️ 🕯️</div>
-                                <div class="icing">Happy Birthday Honey</div>
-                                <div class="cake-bottom"></div>
-                                <div class="slice">🍰</div>
-                            </div>
-                            <button id="cut">🔪 Slice the cake!</button>
+<div class="birthday-cake-scene" id="cakeScene">
+
+    <p id="cakeInstruction">
+        🐼 Panda: Honey, make a birthday wish! ♡
+    </p>
+
+    <div class="chocolate-cake" id="birthdayCake">
+
+        <div class="birthday-candles" id="birthdayCandles">
+            <span>🕯️</span>
+            <span>🕯️</span>
+            <span>🕯️</span>
+        </div>
+
+        <div class="cake-top">
+            <span>Happy Birthday Honey ♡</span>
+        </div>
+
+        <div class="chocolate-layers"></div>
+
+        <div class="cake-slice" id="cakeSlice">
+            🍰
+        </div>
+
+    </div>
+
+    <button id="makeWish">
+        ✨ Make a Wish ♡
+    </button>
+
+    <button id="cut" hidden>
+        🔪 Slice Your Cake ♡
+    </button>
+
+</div>
                             <div id="ending" hidden>
                                 <h2>I LOVE YOU FOREVER ♡</h2>
                                 <p>I could buy you the whole world as a gift, but you are the only gift I could ever ask for.</p>
