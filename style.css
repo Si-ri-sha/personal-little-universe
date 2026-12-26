@@ -110,7 +110,9 @@ button:hover:not(:disabled)
         h1
         {
             font-family:Georgia,serif;
-            font-size:clamp(32px,6vw,58px);
+            /*font-size:clamp(25px,6vw,32px);*/
+           font-size:clamp(32px,6vw,58px); 
+
             line-height:1.1;
             margin:18px 0;
             color:#a63d58
@@ -1833,5 +1835,265 @@ button:hover:not(:disabled)
 
     .cake-slice {
         transition: none;
+    }
+}
+
+/* ==========================================
+   MAGICAL STORYBOOK CURTAIN REVEAL
+   ========================================== */
+
+#curtain {
+    position: relative;
+    overflow: hidden;
+    min-height: 100svh;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #f8b7cc,
+        #ffe6bd,
+        #f7c1d8
+    );
+}
+
+#curtain.active {
+    display: flex;
+}
+
+/* Opening curtains */
+
+.storybook-curtain {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 10;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #dc7699 0,
+        #f5a7c0 35px,
+        #e78dab 70px
+    );
+
+    transition: transform 1.8s ease-in-out;
+}
+
+.curtain-left {
+    left: 0;
+    border-right: 5px solid #fff0dc;
+}
+
+.curtain-right {
+    right: 0;
+    border-left: 5px solid #fff0dc;
+}
+
+#curtain.opened .curtain-left {
+    transform: translateX(-105%);
+}
+
+#curtain.opened .curtain-right {
+    transform: translateX(105%);
+}
+
+/* Welcome content */
+
+.storybook-welcome {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 750px);
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+#curtain.opened .storybook-welcome {
+    animation: welcomeAppear 1s ease 2s forwards;
+}
+
+.storybook-welcome h1 {
+    font-family: Georgia, serif;
+    color: #a93659;
+    font-size: clamp(30px, 5vw, 58px);
+    line-height: 1.12;
+    margin: 18px auto;
+}
+
+.welcome-description {
+    max-width: 530px;
+    margin: 18px auto 30px;
+    line-height: 1.6;
+    color: #7e3652;
+}
+
+/* Panda and Beduk */
+
+.plush-entrance {
+    display: flex;
+    justify-content: center;
+    gap: 90px;
+    margin-bottom: 15px;
+}
+
+.welcome-panda,
+.welcome-beduk {
+    display: inline-block;
+    font-size: 65px;
+}
+
+#curtain.opened .welcome-panda {
+    animation: pandaEnter 1s ease 2.6s both;
+}
+
+#curtain.opened .welcome-beduk {
+    animation: bedukEnter 1s ease 2.6s both;
+}
+
+.plush-dialogue {
+    color: #913d60;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.plush-dialogue p {
+    opacity: 0;
+}
+
+#curtain.opened .plush-dialogue p:first-child {
+    animation: welcomeAppear .6s ease 3.5s forwards;
+}
+
+#curtain.opened .plush-dialogue p:last-child {
+    animation: welcomeAppear .6s ease 4.2s forwards;
+}
+
+/* Floating magic */
+
+.storybook-magic {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.storybook-magic span {
+    position: absolute;
+    font-size: 25px;
+    opacity: 0;
+}
+
+.storybook-magic span:nth-child(1) { left: 12%; top: 75%; }
+.storybook-magic span:nth-child(2) { left: 25%; top: 35%; }
+.storybook-magic span:nth-child(3) { left: 75%; top: 70%; }
+.storybook-magic span:nth-child(4) { left: 88%; top: 30%; }
+.storybook-magic span:nth-child(5) { left: 60%; top: 15%; }
+.storybook-magic span:nth-child(6) { left: 40%; top: 85%; }
+
+#curtain.opened .storybook-magic span {
+    animation: floatingMagic 4s ease-in-out 2s infinite;
+}
+
+/* Animations */
+
+@keyframes welcomeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pandaEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-150px) rotate(-20deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+@keyframes bedukEnter {
+    from {
+        opacity: 0;
+        transform: translateX(150px) rotate(20deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+@keyframes floatingMagic {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(.6);
+    }
+
+    40% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-90px) scale(1.2);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .storybook-welcome {
+        width: 92%;
+    }
+
+    .plush-entrance {
+        gap: 45px;
+    }
+
+    .welcome-panda,
+    .welcome-beduk {
+        font-size: 45px;
+    }
+
+    .storybook-welcome h1 {
+        font-size: clamp(28px, 8vw, 42px);
+    }
+
+    .plush-dialogue {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .storybook-curtain {
+        transition: none;
+    }
+
+    #curtain.opened .storybook-welcome,
+    #curtain.opened .welcome-panda,
+    #curtain.opened .welcome-beduk,
+    #curtain.opened .plush-dialogue p {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    #curtain.opened .storybook-magic span {
+        animation: none;
     }
 }

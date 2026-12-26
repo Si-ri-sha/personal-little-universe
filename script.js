@@ -54,11 +54,17 @@ function show(id) {
 // YES BUTTON
 
 $('yes').onclick = () => {
+
+    const curtain = $('curtain');
+
+    curtain.classList.remove('opened');
+
     show('curtain');
 
     setTimeout(() => {
-        $('curtain').classList.add('opened');
-    }, 100);
+        curtain.classList.add('opened');
+    }, 150);
+
 };
 
 
