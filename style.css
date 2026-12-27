@@ -2195,6 +2195,7 @@ button:hover:not(:disabled)
 #journey:has(.shower-v2) #reaction,
 #journey:has(.storm-world) #reaction,
 #journey:has(.hug-room) #reaction:not(:empty),
+#journey #reaction:not(:empty),
 #journey:has(.lifetime-gift) #reaction:not(:empty)
 #journey:has(.love-machine) #reaction:not(:empty){
     max-width: 620px;
@@ -2363,4 +2364,80 @@ white-space: pre-line;
         flex-direction: column;
         gap: 15px;
     }
+}
+
+
+/* Show the Love-O-Matic receipt after explosion */
+
+.machine-receipt[hidden] {
+    display: none !important;
+}
+
+.machine-receipt:not([hidden]) {
+    display: block !important;
+}
+
+/* Make the next button visible after winning */
+
+#next:not([hidden]) {
+    display: inline-block !important;
+}
+
+/* Previous Level button */
+
+#prev {
+    background: #fff0f5;
+    color: #a33c65;
+    border: 2px solid #e5a9b5;
+    margin-right: 12px;
+}
+
+#prev:hover {
+    background: #ffe1eb;
+}
+
+#prev[hidden] {
+    display: none !important;
+}
+
+/* Finale photo alignment */
+
+#finale .photo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 20px auto 30px;
+}
+
+#finale .photo {
+    width: 180px !important;
+    height: auto !important;
+    transform: none !important;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#finale .photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+}
+
+#finale #cut {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 10;
+    margin: 20px auto;
+}
+
+#finale #cut[hidden] {
+    display: none !important;
 }

@@ -78,6 +78,15 @@ $('enter').onclick = () => {
 
 // NEXT BUTTON
 
+$('prev').onclick = () => {
+
+    if (level > 0) {
+        level--;
+        render();
+    }
+
+};
+
 $('next').onclick = () => {
     level++;
 
@@ -231,7 +240,7 @@ const area = $('gameArea');
             }, index * interval);
         });
         setTimeout(() => {
-            if (!field.isConnected || level !== 0) return;
+           // if (!field.isConnected || level !== 0) return;
             status.textContent = 'All those names, all that love, every single name is a little piece of LOVE you give me everyday ♡';
             win( "Honey,\n\n" +
     "You know for over a thousand days, you have showered me " +
@@ -240,7 +249,7 @@ const area = $('gameArea');
     "I hope you know how much I adore this little thing you do.\n\n" +
 
     "It makes me feel very very very special ❤️ ");
-        }, (nicknames.length - 1) * interval + duration + 180);
+        }, (nicknames.length - 1) * interval + duration + 150);
     });
 }
 
@@ -847,6 +856,7 @@ function shop() {
 
         if (completed) return;
         completed = true;
+        machine.classList.remove("machine-overload");
 
         controls.innerHTML = "";
 
@@ -854,23 +864,23 @@ function shop() {
 
         status.textContent = "💥 LOVE SYSTEM EXPLODED!";
 
-        burst(250);
+       // burst(250);
 
         setTimeout(() => {
-
             receipt.hidden = false;
+            receipt.hidden = false;
+receipt.style.display = "block";
+percentage.textContent = "∞";
 
+$('next').hidden = false;
+$('next').style.display = "inline-block";
             status.textContent =
                 "♡ INFINITE LOVE DETECTED ♡";
-
             percentage.textContent = "∞";
-
             say("🐸 Beduk: We need a bigger machine. 😂");
-
         }, 1200);
 
-        setTimeout(() => {
-
+setTimeout(() => {
             win(
  "Honey,\n\n" +
 "Well... we officially broke the machine! 😂💗\n\n" +
@@ -907,7 +917,7 @@ cutCakeButton.addEventListener("click", function () {
     cakeInstruction.textContent =
         "🐼 Panda: HAPPY BIRTHDAY, HONEYYYY! 🎂💗";
 
-    burst(250);
+  //  burst(250);
 
     setTimeout(() => {
 
