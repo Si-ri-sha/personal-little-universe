@@ -18,18 +18,18 @@ let cakeCut = false;
 const games = [
     [
        'Shower of Love ♡',
-    'Before we begin, Honey... you have spent over a thousand days showering me with the cutest names. Now it is my turn! 💗'
+       ''
     ],
     [
         'Calmness Collector',
-        'Even on my loudest days, your gentle voice makes everything feel peaceful.'
+        ''
     ],
     [
         'Hug-O-Meter',
-         'Some hugs just feel like home... Honey, bring Beduk closer to Panda! 🐼🐸'
+         ''
     ],
     ['The Lifetime Gift ♡',
-    'Congratulations, Honey! You have been selected to receive an exclusive, non-refundable lifetime gift! 🎁'
+    'Time for a GIFTTTT🎁'
     ],
     [
        'The Love-O-Matic 3000 ♡',
@@ -133,7 +133,9 @@ function win(t) {
         '♥ '.repeat(won.size) +
         '♡ '.repeat(5 - won.size);
 
+if (level !== 0) {
     burst(100);
+}
 }
 
 
@@ -167,148 +169,79 @@ function render() {
 // ==========================================
 
 function morning() {
-
     const nicknames = [
-        "Love",
-        "Cute Sunshine",
-        "Cute Fresh Air",
-        "Calm Green Tree",
-        "Cute Poha",
-        "Fireball Lily",
-        "Cute Eagle",
-        "Cute Monkey",
-        "Sweet Potato",
-        "Cute Chatpate Songs",
-        "Cute Protein Museli",
-        "Cute Water Bottle",
-        "Cute Commute Process",
-        "Cute Cherry Blossom",
-        "Nile Tulip Flower",
-        "Peacock Flower",
-        "Paper Flower",
-        "Heliconia Flower",
-        "Torch Ginger",
-        "Cute Flowers",
-        "Gulmohar Flower",
-        "Frangipani Flower",
-        "Hibiscus Flower",
-        "Crown Flower",
-        "Oleander Flower",
-        "Jatropha Flower",
-        "Cute Pink Flower",
-        "Cherry Flower",
-        "Temple Flowers",
-        "Krishnachura Flower",
-        "Sadabahar Flower",
-        "Daisy Flower",
-        "Kaner Flower",
-        "Champa Flower",
-        "Ixora Flower",
-        "Cute Siri",
-        "Apple of My Eye",
-        "Baby Kitten",
-        "Cute Workspace",
-        "Monkey",
-        "Princess",
-        "Cozy Jacket",
-        "Cute Wallet",
-        "Cute Rose",
-        "My Cute Me",
-        "Goat Kid",
-        "Cute Lady",
-        "My Cute Robin",
-        "Cute Lotus",
-        "Cute Potato"
+        "Love", "🐸", "Cute Sunshine", "💗", "Cute Fresh Air",  "🐼",
+        "Calm Green Tree",  "🐼", "Cute Poha","🐸", "Fireball Lily",
+        "Cute Eagle", "💗", "Cute Monkey", "Sweet Potato",
+        "Cute Chatpate Songs", "🐸", "Cute Protein Museli",
+        "Cute Water Bottle","🐸", "Cute Commute Process", "🐼",
+        "Cute Cherry Blossom", "💗", "Nile Tulip Flower",
+        "Peacock Flower",  "🐼", "Paper Flower", "Heliconia Flower",
+        "Torch Ginger",  "🐼","Cute Flowers", "🐸", "Gulmohar Flower",
+        "Frangipani Flower", "Hibiscus Flower",
+        "Crown Flower", "🐼", "Oleander Flower",
+        "Jatropha Flower", "💗", "Cute Pink Flower", "🐸",
+        "Cherry Flower", "Temple Flowers",
+        "Krishnachura Flower", "🐼", "Sadabahar Flower",
+        "💗", "Daisy Flower", "Kaner Flower","🐸", "Champa Flower",
+        "Ixora Flower", "🐼", "Cute Siri", "🐸", "Apple of My Eye",
+        "Baby Kitten", "Cute Workspace", "🐼", "Monkey",
+        "Princess", "🐸", "Cozy Jacket", "💗", "Cute Wallet",
+        "Cute Rose", "My Cute Me", "🐼", "Goat Kid",
+        "Cute Lady", "💗", "My Cute Robin", "🐸", "Cute Lotus",
+        "Cute Potato", "💗"
     ];
 
-    const gameArea = document.getElementById("gameArea");
-
-    gameArea.innerHTML = `
-        <div class="love-shower" id="loveShower">
-
-            <div class="honey-photo">
+const area = $('gameArea');
+    area.innerHTML = `
+        <div class="shower-v2">
+            <div class="shower-v2-photo">
                 <img src="assets/images/honey.jpg" alt="Honey">
-                <p>My favourite human ♡</p>
+                <p> Honey  ♡</p>
             </div>
-
-            <button id="startShower">
-                💗 Shower Me With Love!
-            </button>
-
-        </div>
-    `;
-
-    const shower = document.getElementById("loveShower");
-    const startButton = document.getElementById("startShower");
-
-    startButton.addEventListener("click", function() {
-
-    startButton.hidden = true;
-
-    // Fast nickname shower
-    nicknames.forEach((name, index) => {
-
+            <div class="shower-v2-field" id="showerV2Field" aria-hidden="true"></div>
+            <button type="button" id="startShower">💗 Shower Me With Love!</button>
+            <p class="shower-v2-status" id="showerV2Status" aria-live="polite"></p>
+        </div>`;
+    const field = $('showerV2Field');
+    const button = $('startShower');
+    const status = $('showerV2Status');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    button.addEventListener('click', () => {
+        button.disabled = true;
+        button.hidden = true;
+        status.textContent = 'All those names, all that love, every single name is a little piece of LOVE you give me everyday !';
+        // Six staggered lanes: flowing words without piling on the photo.
+        const lanes = [8, 62, 23, 74, 4, 53, 14, 68];
+        const interval = reduced ? 25 : 190;
+        const duration = reduced ? 150 : 3600;
+        nicknames.forEach((name, index) => {
+            setTimeout(() => {
+                if (!field.isConnected) return;
+                const word = document.createElement('span');
+                word.className = 'shower-v2-word';
+                word.textContent = name;
+                word.style.left = lanes[index % lanes.length] + '%';
+                word.style.top = (index % 3) * 7 + '%';
+                word.style.setProperty('--sway', ((index % 2 ? -1 : 1) * (14 + index % 17)) + 'px');
+                word.style.setProperty('--scale', (0.9 + (index % 4) * 0.1).toFixed(2));
+                word.style.animationDuration = duration + 'ms';
+                field.appendChild(word);
+                setTimeout(() => word.remove(), duration + 100);
+            }, index * interval);
+        });
         setTimeout(() => {
+            if (!field.isConnected || level !== 0) return;
+            status.textContent = 'All those names, all that love, every single name is a little piece of LOVE you give me everyday ♡';
+            win( "Honey,\n\n" +
+    "You know for over a thousand days, you have showered me " +
+    "with the sweetest, silliest and most adorable nick names. " +
+    "And you do it every single day, without ever running out of words. " +
+    "I hope you know how much I adore this little thing you do.\n\n" +
 
-            const heart = document.createElement("div");
-
-            heart.className = "nickname-heart";
-            heart.textContent = "💗 " + name;
-
-            heart.style.left = Math.random() * 75 + "%";
-
-            heart.style.animationDuration =
-                (0.7 + Math.random() * 0.5) + "s";
-
-            shower.appendChild(heart);
-
-            setTimeout(() => heart.remove(), 3000);
-
-        }, index * 35);
-
+    "It makes me feel very very very special ❤️ ");
+        }, (nicknames.length - 1) * interval + duration + 180);
     });
-
-    // Extra hearts and sparkles
-    for (let i = 0; i < 100; i++) {
-
-        setTimeout(() => {
-
-            const sparkle = document.createElement("span");
-
-            sparkle.className = "shower-sparkle";
-
-            sparkle.textContent =
-                ["💗", "💕", "💖", "✨", "🌸", "💛"][i % 6];
-
-            sparkle.style.left = Math.random() * 95 + "%";
-
-            sparkle.style.animationDuration =
-                (0.6 + Math.random() * 0.6) + "s";
-
-            shower.appendChild(sparkle);
-
-            setTimeout(() => sparkle.remove(), 2500);
-
-        }, i * 20);
-    }
-
-    // Finish quickly and unlock the next level
-    setTimeout(() => {
-
-        win(
-            "A thousand days, countless little names... " +
-            "and somehow, you still find new ways to make me smile. ♡"
-        );
-
-        // Automatically move to the next game
-        setTimeout(() => {
-            level++;
-            render();
-        }, 1500);
-
-    }, 3000);
-
-});
 }
 
 // ==========================================
@@ -334,7 +267,7 @@ function calm() {
             <div class="storm-heart">💗</div>
 
             <div class="storm-flowers">
-                🌷 🌼 🌸 🌻 🌷 🌺
+             🌿 🌷 🌱 🌼 🍀 🌻 🌳 🌷  🌿
             </div>
 
             <div class="storm-butterflies">
@@ -346,7 +279,7 @@ function calm() {
             </p>
 
             <button class="storm-trigger" id="playMagic">
-                ▶ PLAY YOUR MAGIC ♡
+                ▶ Speak ♡
             </button>
         </div>
     `;
@@ -377,7 +310,7 @@ function calm() {
         button.hidden = true;
 
         scene.classList.add("healing");
-        caption.textContent = "And then your voice finds me...";
+        caption.textContent = "And then you speak";
 
         // Temporary gentle chime
         try {
@@ -416,21 +349,26 @@ function calm() {
             scene.classList.add("blooming");
 
             caption.textContent =
-                "Your voice makes even my loudest days feel peaceful. ♡";
+                " Every chaos mutes and gardens blooms around me";
         }, 1800);
 
         // Award the second stamp
         setTimeout(() => {
-            win("Your voice makes everything bloom. ♡");
+            win("Honey,\n\n" +
+"There's something about you that I find SO calming. " +
+"And no, it's not your face this time. 😂 It's your voice!\n\n" +
+
+"I don't know how you do it, but every time I hear you, " +
+"everything just feels softer. I could literally listen to you " +
+"talk about absolutely NOTHING for hours and still be happy.\n\n" +
+
+"Especially on my bad days, your voice has this magical ability " +
+"to make all the noise in my head go quiet. 🥺💗\n\n" +
+
+"So, since you have such a lovely voice...\n\n" +
+"SING A SONG FOR YOUR LADY LOVE RIGHT NOWWWW!!! 🎤😌");
         }, 3500);
 
-        // Automatically continue
-        setTimeout(() => {
-            if (level === 1) {
-                level = 2;
-                render();
-            }
-        }, 5300);
     });
 }
 
@@ -466,7 +404,7 @@ function hug() {
             </div>
 
             <p class="hug-instruction">
-                Drag Beduk towards Panda ♡
+               Hint 💡 : Drag Beduk towards Panda ♡
             </p>
 
         </div>
@@ -512,19 +450,14 @@ function hug() {
 
         setTimeout(() => {
             win(
-                "Every time you hold me, Honey, I melt a little more. " +
-                "And honestly, I never want you to let go. ♡"
+                "Honey,\n\n" +
+"Whenever i am being wrapped in your arms that warmth just makes everything feel okay. " +
+"I feel so safe, so loved, and so completely at home with you.\n\n" +
+"Sometimes I wish I could stay in those little moments just a bit longer, " +
+"because honestly, there's nowhere else I'd rather be. 🥺💗"
             );
         }, 3000);
-
-        setTimeout(() => {
-            if (level === 2) {
-                level = 3;
-                render();
-            }
-        }, 5000);
     }
-
     beduk.addEventListener("pointerdown", function(event) {
         if (completed) return;
 
@@ -637,17 +570,10 @@ function puzzle() {
                     alt="Our favourite memory"
                 >
 
-                <h2>IT'S MEEEE, HONEYYYY! 💗😂</h2>
+                <h2>IT'S <strong> US </strong>, HONEYYYY! 💗😂</h2>
 
                 <p>
                     Your lifetime gift has officially arrived!
-                </p>
-
-                <p>
-                    Non-refundable. Non-exchangeable.
-                    Comes with unlimited hugs,
-                    dramatic affection,
-                    and occasional nonsense.
                 </p>
 
             </div>
@@ -734,6 +660,7 @@ function puzzle() {
         lockQuestion.hidden = true;
         giftOptions.hidden = true;
 
+
         giftBox.classList.add("gift-opening");
 
         reaction.textContent =
@@ -753,20 +680,14 @@ function puzzle() {
         setTimeout(() => {
 
             win(
-                "Jokes aside, Honey... loving you is " +
-                "the greatest gift life has ever given me. ♡"
+             "Your lifetime gift is ME! 😂💗,\n\n" +
+"Just so you know, there are No refunds, no exchanges, and absolutely no escaping " +
+"my unlimited hugs, kisses, and occasional(fine!! Everyday) nonsense would be diverted to you Forever.\n\n" +
+"I am just so happy to know you birthday Boy. " + " "
++ "Just Want to annoy you with all my love for a very, very long time. ♡"
             );
 
         }, 3000);
-
-        setTimeout(() => {
-
-            if (level === 3) {
-                level = 4;
-                render();
-            }
-
-        }, 5500);
 
     }
 
@@ -826,9 +747,8 @@ function shop() {
                 <p>SCAN RESULT: ∞</p>
                 <p>LOVE LEVEL: UNMEASURABLE</p>
                 <p>STATUS: PERMANENTLY LOVED</p>
-                <p>REFUNDS: NOT APPLICABLE</p>
 
-                <strong>♡ END OF REPORT ♡</strong>
+                <strong>♡ END OF Love REPORT ♡</strong>
 
             </div>
 
@@ -883,9 +803,9 @@ function shop() {
         controls.innerHTML = "";
 
         const buttons = [
-            "💗 REDUCE LOVE",
-            "🧊 COOL DOWN",
-            "🛑 EMERGENCY STOP"
+            "Blow kisses😘",
+            "Warm Hugs 🫂",
+            "Say I Love you Loud 💗"
         ];
 
         buttons.forEach(label => {
@@ -952,21 +872,15 @@ function shop() {
         setTimeout(() => {
 
             win(
-                "The machine couldn't measure my love for you, Honey. " +
-                "Apparently, infinity isn't enough. ♡"
+ "Honey,\n\n" +
+"Well... we officially broke the machine! 😂💗\n\n" +
+"Apparently, even 3000% isn't enough to measure how much I love you. " +
+"Honestly, I don't think any machine could ever figure that out.\n\n" +
+"So let's just call it INFINITE LOVE and leave it at that, okay? ♡"
             );
 
         }, 2800);
 
-        setTimeout(() => {
-
-            if (level === 4) {
-                level = 5;
-                show("finale");
-                burst(180);
-            }
-
-        }, 5500);
 
     }
 }
@@ -975,160 +889,36 @@ function shop() {
 // GRAND BIRTHDAY CAKE FINALE
 // ==========================================
 
-let wishMade = false;
 let cakeSliced = false;
 
 const birthdayCake = document.getElementById("birthdayCake");
-const makeWishButton = document.getElementById("makeWish");
 const cutCakeButton = document.getElementById("cut");
 const cakeInstruction = document.getElementById("cakeInstruction");
 
-makeWishButton.addEventListener("click", function() {
-
-    if (wishMade) return;
-
-    wishMade = true;
-
-    birthdayCake.classList.add("wish-made");
-
-    cakeInstruction.textContent =
-        "🐸 Beduk: Wish granted! Now where's my cake?! 😂";
-
-    makeWishButton.hidden = true;
-
-    setTimeout(() => {
-        cutCakeButton.hidden = false;
-
-        cakeInstruction.textContent =
-            "💗 One last thing, Honey... cut your birthday cake!";
-    }, 1800);
-
-});
-
-cutCakeButton.addEventListener("click", function() {
+cutCakeButton.addEventListener("click", function () {
 
     if (cakeSliced) return;
 
     cakeSliced = true;
+    cutCakeButton.hidden = true;
 
     birthdayCake.classList.add("cut");
 
-    cutCakeButton.hidden = true;
-
     cakeInstruction.textContent =
-        "🐼 Panda: HAPPY BIRTHDAY, HONEYYYY! 🎂";
+        "🐼 Panda: HAPPY BIRTHDAY, HONEYYYY! 🎂💗";
 
-    // Full-screen confetti
-    burst(350);
+    burst(250);
 
     setTimeout(() => {
 
-        document.getElementById("ending").hidden = false;
+        const ending = document.getElementById("ending");
 
-        burst(250);
+        ending.hidden = false;
+        ending.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
 
-    }, 1500);
+    }, 1600);
 
 });
-
-// ==========================================
-// CONFETTI ANIMATION
-// ==========================================
-
-const c = $('confetti');
-
-const ctx = c.getContext('2d');
-
-let pieces = [];
-
-let animating = false;
-
-
-// Launch confetti
-
-function burst(n) {
-
-    if (
-        matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches
-    ) {
-        return;
-    }
-
-    const d = devicePixelRatio || 1;
-
-    c.width = innerWidth * d;
-    c.height = innerHeight * d;
-
-    ctx.setTransform(d, 0, 0, d, 0, 0);
-
-    const colors = [
-        '#ee789c',
-        '#e7b85c',
-        '#91c9d6',
-        '#aa8dd2',
-        '#b1d7ad'
-    ];
-
-    for (let i = 0; i < n; i++) {
-
-        pieces.push({
-            x: Math.random() * innerWidth,
-            y: -Math.random() * innerHeight,
-            v: 2 + Math.random() * 4,
-            drift: Math.random() * 3 - 1.5,
-            size: 5 + Math.random() * 8,
-            col: colors[i % 5],
-            life: 0
-        });
-    }
-
-    if (!animating) {
-        animating = true;
-        requestAnimationFrame(frame);
-    }
-}
-
-
-// ==========================================
-// CONFETTI ANIMATION FRAME
-// ==========================================
-
-function frame() {
-
-    ctx.clearRect(
-        0,
-        0,
-        innerWidth,
-        innerHeight
-    );
-
-    pieces = pieces.filter(
-        p =>
-            p.y < innerHeight + 20 &&
-            p.life++ < 280
-    );
-
-    for (let p of pieces) {
-
-        p.y += p.v;
-        p.x += p.drift;
-
-        ctx.fillStyle = p.col;
-
-        ctx.fillRect(
-            p.x,
-            p.y,
-            p.size,
-            p.size * .6
-        );
-    }
-
-    if (pieces.length) {
-        requestAnimationFrame(frame);
-    } else {
-        animating = false;
-    }
-}
-
